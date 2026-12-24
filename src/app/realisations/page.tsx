@@ -1,60 +1,48 @@
-import { ArrowUpRight, FolderOpen } from "lucide-react";
 import { projects } from "@/content/projects";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
-import { PageIntro } from "@/components/ui/PageIntro";
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
-import { ButtonLink } from "@/components/ui/Button";
+import { PageIntro } from "@/components/ui/PageIntro";
 import { CTASection } from "@/components/sections/CTASection";
-import { pageMetadata } from "@/lib/metadata";
-export const metadata = {
-  ...pageMetadata(
-    "Réalisations",
-    "/realisations",
-    "Les projets Webase : sites vitrines, sites administrables et applications web. Découvrez les sites réalisés par le studio indépendant.",
-  ),
-  // An empty gallery is thin content: keep it out of the index until real projects exist.
-  ...(projects.length ? {} : { robots: { index: false, follow: true } }),
-};
+import { pageMetadata, absoluteUrl } from "@/lib/metadata";
+import { graph } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
+export const metadata = pageMetadata(
+  "Réalisations web du studio à Orléans",
+  "/realisations",
+  "Sites vitrines, magazines et interfaces interactives. Parcourez les projets du studio Webase à Orléans et découvrez chaque écran en détail.",
+);
 export default function ProjectsPage() {
   return (
     <>
+      <JsonLd
+        data={graph({
+          "@type": "ItemList",
+          itemListElement: projects.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: p.title,
+            url: absoluteUrl("/realisations#" + p.slug),
+            image: absoluteUrl(p.screens[0].image),
+          })),
+        })}
+      />
       <PageIntro
-        eyebrow="Réalisations"
+        breadcrumbs={[
+          { name: "Accueil", path: "/" },
+          { name: "Réalisations", path: "/realisations" },
+        ]}
+        eyebrow="Réalisations web du studio à Orléans"
+        eyebrowInTitle
         title={
           <>
-            Des idées qui
-            <br />
-            <span>prennent leur place.</span>
+            Projets <em>choisis.</em>
           </>
         }
-        description="Chaque projet part d’un métier, d’une histoire et d’un objectif. Voici les sites réalisés par le studio."
+        description="Choisir un cours de boxe, écouter un disque ou parcourir une carte. Les cinq premières réalisations sont des sites de démonstration pour des marques fictives. Vous pouvez les essayer sur ordinateur et mobile."
       />
-      <Section className="section--top-small">
-        <Container>
-          {projects.length ? (
-            <ProjectGrid projects={projects} />
-          ) : (
-            <div className="projects-empty">
-              <div className="empty-project-art" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <FolderOpen size={38} strokeWidth={1} />
-              </div>
-              <p className="eyebrow">Les projets du studio</p>
-              <h2>Les réalisations arrivent ici.</h2>
-              <p>
-                Cette sélection sera enrichie avec les projets publiés et l’accord de leurs clients.
-                En attendant, parlons de ce que vous aimeriez construire.
-              </p>
-              <ButtonLink href="/contact" variant="secondary">
-                Faire connaissance <ArrowUpRight size={18} />
-              </ButtonLink>
-            </div>
-          )}
-        </Container>
-      </Section>
+      <Container>
+        <ProjectGrid projects={projects} />
+      </Container>
       <CTASection />
     </>
   );

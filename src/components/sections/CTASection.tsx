@@ -1,40 +1,27 @@
-import { ArrowUpRight, Clock3 } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 export function CTASection() {
   return (
-    <section className="cta-section">
+    <section className="brief-section" id="votre-projet">
       <Container>
-        <div className="cta-panel">
-          <div className="cta-art" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="cta-content">
-            <p className="eyebrow">La suite commence ici</p>
-            <h2>
-              Votre projet mérite
-              <br />
-              une bonne base.
-            </h2>
-            <p>
-              Quelques mots sur votre activité.
-              <br />
-              Et si on construisait la suite ensemble ?
-            </p>
-            <div className="button-row">
-              <ButtonLink href="/estimation" variant="inverse">
-                Estimer mon projet <ArrowUpRight size={18} />
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="ghost">
-                D’abord, faire connaissance <ArrowUpRight size={17} />
-              </ButtonLink>
-            </div>
-            <span className="cta-note">
-              <Clock3 size={14} /> 2 minutes pour commencer · Gratuit et sans engagement
-            </span>
-          </div>
+        <div>
+          <p className="eyebrow">Devis gratuit et sans engagement</p>
+          <h2>
+            Parlons de <em>votre projet.</em>
+          </h2>
+        </div>
+        <div>
+          <ButtonLink href="/estimation?format=express" variant="inverse">
+            Commencer le brief express <ArrowUpRight size={18} />
+          </ButtonLink>
+          <Link className="text-link" href="/estimation?format=complet">
+            Commencer le brief complet <ArrowUpRight size={17} />
+          </Link>
+          <Link className="text-link" href="/contact">
+            Poser une question <ArrowUpRight size={17} />
+          </Link>
         </div>
       </Container>
     </section>

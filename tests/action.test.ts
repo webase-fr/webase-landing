@@ -4,6 +4,7 @@ const requestHeaders = vi.hoisted(() => new Headers());
 vi.mock("next/headers", () => ({ headers: async () => requestHeaders }));
 import { submitLead } from "../src/actions/send-email";
 beforeEach(() => {
+  vi.stubEnv("MAIL_TRANSPORT", "resend");
   vi.stubEnv("NODE_ENV", "production");
   vi.stubEnv("RESEND_API_KEY", "re_unit_test");
   vi.stubEnv("MAIL_FROM", "Webase <projets@example.test>");

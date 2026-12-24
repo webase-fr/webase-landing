@@ -7,12 +7,10 @@ import { Section } from "@/components/ui/Section";
 /** Answers stay in the HTML (native details), so they are readable without JavaScript. */
 export function FAQSection({
   items = faqs,
-  eyebrow = "Tout simplement",
+  eyebrow = "Questions fréquentes",
   title = (
     <>
-      Les bonnes
-      <br />
-      questions.
+      Avant de <em>commencer.</em>
     </>
   ),
 }: {
@@ -26,11 +24,6 @@ export function FAQSection({
         <div>
           <p className="eyebrow">{eyebrow}</p>
           <h2>{title}</h2>
-          <p className="section-description">
-            Un projet clair commence par
-            <br />
-            des réponses claires.
-          </p>
           <Link className="text-link" href="/contact">
             Une autre question ? <ArrowUpRight size={17} />
           </Link>

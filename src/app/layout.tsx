@@ -12,6 +12,13 @@ const figtree = localFont({
   display: "swap",
   weight: "300 900",
 });
+const instrument = localFont({
+  src: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+  variable: "--font-instrument",
+  style: "italic",
+  weight: "400",
+  display: "swap",
+});
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
@@ -26,7 +33,7 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={figtree.variable}>
+    <html lang="fr" className={`${figtree.variable} ${instrument.variable}`}>
       {/* Extensions may add body attributes before hydration (e.g. cz-shortcut-listen).
           Scope this exception to body; descendants must still match the server HTML. */}
       <body suppressHydrationWarning>

@@ -67,6 +67,7 @@ export const navigation = [
   { href: "/realisations", label: "Réalisations" },
   { href: "/offres", label: "Offres & tarifs" },
   { href: "/studio", label: "Le studio" },
+  { href: "/blog", label: "Journal" },
 ] as const;
 
 /** Same starting prices for offer cards, the finder and indicative quotes. */
@@ -80,10 +81,9 @@ export const offers = [
   {
     id: "essentiel",
     name: "L’essentiel",
-    category: "Un premier pas solide",
+    category: "Une seule page",
     price: offerStartingPrices.essentiel,
-    description:
-      "Une page bien pensée pour présenter votre activité et donner envie de vous contacter.",
+    description: "Pour lancer votre activité avec une page claire et un point de contact.",
     audience: "Indépendants, lancement d’activité, offre unique.",
     timeline: "1 à 2 semaines",
     pages: "1 page, jusqu’à 6 sections",
@@ -91,7 +91,7 @@ export const offers = [
     features: [
       "Design adapté à votre identité",
       "Version mobile, tablette et ordinateur",
-      "Formulaire de contact fonctionnel",
+      "Formulaire de contact",
       "Titres et métadonnées de référencement",
       "1 série de retours sur la maquette",
     ],
@@ -99,10 +99,9 @@ export const offers = [
   {
     id: "vitrine",
     name: "La vitrine",
-    category: "Votre activité, bien présentée",
+    category: "Site vitrine",
     price: offerStartingPrices.vitrine,
-    description:
-      "Un site complet pour expliquer votre savoir-faire, valoriser vos projets et recevoir des demandes.",
+    description: "Pour présenter vos services, montrer vos réalisations et recevoir des demandes.",
     audience: "Artisans, professions de service, petites entreprises.",
     timeline: "3 à 4 semaines",
     pages: "Jusqu’à 5 pages",
@@ -118,16 +117,15 @@ export const offers = [
   {
     id: "evolutif",
     name: "L’évolutif",
-    category: "La liberté de faire grandir",
+    category: "Site administrable",
     price: offerStartingPrices.evolutif,
-    description:
-      "Un site que vous faites vivre vous-même, avec un espace pour publier vos contenus simplement.",
+    description: "Pour publier des articles et mettre à jour votre site en toute autonomie.",
     audience: "Entreprises qui publient régulièrement et développent leur activité.",
     timeline: "4 à 6 semaines",
-    pages: "Jusqu’à 8 pages + un blog",
+    pages: "Jusqu’à 8 pages",
     featured: false,
     features: [
-      "Tout le socle de l’offre La vitrine",
+      "Tout ce que comprend La vitrine",
       "Gestion autonome des contenus",
       "Blog ou collection de réalisations",
       "Formation de prise en main d’1 heure",
@@ -138,22 +136,22 @@ export const offers = [
 
 export const process = [
   {
-    title: "On pose les bonnes questions.",
+    title: "Le premier échange",
     text: "Votre activité, vos clients, vos objectifs. On définit ensemble le périmètre, le budget et le calendrier.",
     deliverable: "Un devis détaillé",
   },
   {
-    title: "Vous voyez avant de valider.",
+    title: "Le dessin des pages",
     text: "Une direction visuelle et des maquettes concrètes. Vous donnez votre avis avant le développement.",
     deliverable: "Des maquettes à valider",
   },
   {
-    title: "Chaque détail prend sa place.",
+    title: "Le développement",
     text: "Le site est développé, adapté aux écrans et testé. Vous suivez l’avancement sur une adresse de prévisualisation.",
     deliverable: "Un site à tester",
   },
   {
-    title: "Votre site. Et les clés avec.",
+    title: "La remise des accès",
     text: "Mise en ligne, remise des accès et explications. Les anomalies liées à la livraison sont corrigées pendant 30 jours.",
     deliverable: "Une mise en ligne accompagnée",
   },

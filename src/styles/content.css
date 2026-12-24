@@ -1,16 +1,7 @@
 /* Reading, legal and utility states */
-.reading-layout {
-  max-width: 860px;
-}
-.prose {
-  font-size: 1rem;
-  line-height: 1.9;
-  color: var(--muted);
-}
 .prose h2 {
   color: var(--ink);
-  font-size: 1.8rem;
-  margin: 48px 0 20px;
+  margin-bottom: 20px;
 }
 .prose h2:first-child {
   margin-top: 0;
@@ -34,7 +25,7 @@
   list-style: decimal;
 }
 .prose a {
-  color: var(--blue);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -43,14 +34,14 @@
   font-weight: 600;
 }
 .prose .legal-details {
-  background: #eef0e7;
+  background: var(--paper);
   border: 1px solid var(--line);
   padding: 25px;
   border-radius: var(--radius-md);
 }
 .notice {
-  background: #eef0e7;
-  border-left: 3px solid var(--blue);
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
   padding: 18px 22px;
   margin-block: 24px;
   font-size: 0.87rem;
@@ -60,32 +51,21 @@
 }
 .journal-card {
   display: grid;
-  grid-template-columns: 0.5fr 1.7fr auto;
+
   gap: 40px;
-  padding-block: 38px;
+
   border-bottom: 1px solid var(--line);
-  align-items: center;
-}
-.journal-card time {
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-.journal-card h2 {
-  font-size: 1.75rem;
 }
 .journal-card p {
   color: var(--muted);
-  font-size: 0.88rem;
+
   margin-top: 12px;
-  max-width: 630px;
 }
 .journal-card:hover h2 {
-  color: var(--blue);
+  color: var(--accent);
 }
 .article-meta {
   color: var(--muted);
-  font-size: 0.8rem;
-  margin-top: 25px;
 }
 .error-page {
   padding-block: 100px;
@@ -103,10 +83,6 @@
   justify-content: center;
 }
 
-.article-title {
-  font-size: var(--heading-lg);
-}
-
 .token-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
@@ -118,7 +94,71 @@
   border-radius: var(--radius-sm);
 }
 .token-swatch > span {
-  font-size: 0.75rem;
+  font-size: 0.87rem;
   display: block;
   margin-top: 8px;
+}
+.article-header {
+  padding-block: 30px 60px;
+}
+.reading-layout {
+  max-width: 760px;
+}
+.article-title {
+  font-size: clamp(2.8rem, 5.3vw, 5.1rem);
+}
+.article-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+  margin-top: 32px;
+}
+.article-meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent);
+}
+.prose {
+  font-size: 1.16rem;
+  line-height: 1.74;
+  color: #3e3d40;
+  overflow-wrap: anywhere;
+}
+.prose h2 {
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.04em;
+  margin-top: 55px;
+}
+.prose li + li {
+  margin-top: 0.7em;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.journal-card {
+  grid-template-columns: 1fr 3fr auto;
+  align-items: start;
+  padding-block: 48px;
+}
+.journal-card h2 {
+  font-size: clamp(2.05rem, 3.3vw, 3.45rem);
+}
+.journal-card p {
+  font-size: 1.04rem;
+  max-width: 60ch;
+}
+.journal-card time {
+  font-size: 0.95rem;
+}
+.journal-card .eyebrow {
+  margin-bottom: 10px;
+}
+.journal-card:first-child {
+  padding: 5%;
+  background: var(--ink);
+  color: white;
+  --muted: #ccc;
+  --accent: #ff8dac;
 }

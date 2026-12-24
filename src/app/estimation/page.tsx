@@ -1,3 +1,4 @@
+import { mailReady } from "@/lib/server/delivery-config";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { FormSidebar } from "@/components/forms/FormSidebar";
 import { Container } from "@/components/ui/Container";
@@ -28,15 +29,14 @@ export default async function EstimationPage({
     return (
       <>
         <PageIntro
-          eyebrow="Un devis commence par une bonne discussion"
+          eyebrow="Devis gratuit pour un site web ou une application"
+          eyebrowInTitle
           title={
             <>
-              Vous avez une idée.
-              <br />
-              <span>Donnons-lui une suite.</span>
+              Votre projet, <em>à votre rythme.</em>
             </>
           }
-          description="Pas besoin de tout avoir défini. Choisissez le format qui vous ressemble : une première prise de contact ou un projet à détailler."
+          description="Envoyez une première idée ou détaillez les fonctions attendues. Je vous répondrai personnellement pour fixer ensemble un périmètre et un budget."
         />
         <Section className="section--top-small quote-entry">
           <Container>
@@ -47,20 +47,6 @@ export default async function EstimationPage({
               </p>
             )}
             <BriefCards offer={selectedOffer?.id} projectType={projectType} />
-            <div className="brief-next">
-              <div>
-                <span>01 / Vous racontez</span>
-                <p>Des questions simples, sans vocabulaire technique.</p>
-              </div>
-              <div>
-                <span>02 / Je vous réponds</span>
-                <p>Je lis personnellement votre demande, puis nous précisons le besoin.</p>
-              </div>
-              <div>
-                <span>03 / Vous décidez</span>
-                <p>Un devis détaillé, à valider avant de commencer. Aucun engagement ici.</p>
-              </div>
-            </div>
             <p className="brief-alternative">
               Vous préférez écrire directement ?{" "}
               <a href={`mailto:${site.email}`} className="text-link">
@@ -78,17 +64,14 @@ export default async function EstimationPage({
         <FormSidebar
           title={
             <>
-              Votre idée.
-              <br />
-              La suite,
-              <br />
-              <span>ensemble.</span>
+              Demander <em>un devis.</em>
             </>
           }
-          description="Parlez-moi de votre activité et de ce que vous aimeriez construire. Pas besoin de vocabulaire technique, juste de vos idées."
+          description="Je vous répondrai par e-mail pour préciser les prochaines étapes. Le devis est gratuit et sans engagement."
         />
         <div className="form-panel">
           <QuoteForm
+            automatic={mailReady()}
             key={JSON.stringify([value("format"), value("offre"), value("type")])}
             initialMode={mode}
             initialOffer={selectedOffer?.id}

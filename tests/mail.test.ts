@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createLeadEmail, escapeHtml, sendLeadEmail } from "../src/lib/server/lead-email";
 import { contact, fullQuote } from "./fixtures";
 beforeEach(() => {
+  vi.stubEnv("MAIL_TRANSPORT", "resend");
   vi.stubEnv("RESEND_API_KEY", "re_unit_test");
   vi.stubEnv("MAIL_FROM", "Webase <projets@example.test>");
   vi.stubEnv("MAIL_TO", "owner@example.test");
@@ -80,4 +81,16 @@ describe("Message transactionnel", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
     await expect(sendLeadEmail(contact)).rejects.toThrow("MAIL_CONNECTION_FAILED");
   });
+});
+
+it("inclut les préférences indéterminées du formulaire court", () => {
+  const message = createLeadEmail({
+    ...fullQuote,
+    mode: "express",
+    budget: "a-definir",
+    deadline: "a-definir",
+  });
+  expect(message.text).toContain("Budget prévu (HT)\nÀ définir ensemble");
+  expect(message.text).toContain("Calendrier\nÀ définir ensemble");
+  expect(message.text).not.toContain(fullQuote.activity);
 });

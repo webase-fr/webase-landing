@@ -17,7 +17,7 @@ export default function DesignSystem() {
   return (
     <>
       <PageIntro
-        eyebrow="Webase / Foundations v1"
+        eyebrow="Webase / Identité visuelle"
         title={
           <>
             Un langage commun.
@@ -31,14 +31,12 @@ export default function DesignSystem() {
         <Container>
           <SectionHeading eyebrow="01 / Couleurs" title="Une palette intentionnelle." />
           <div className="token-grid">
-            {["paper", "white", "ink", "muted", "blue", "blue-wash", "forest", "lime"].map(
-              (token) => (
-                <div className="token-swatch" key={token}>
-                  <div style={{ background: `var(--${token})` }} />
-                  <span>--{token}</span>
-                </div>
-              ),
-            )}
+            {["paper", "white", "ink", "muted", "accent", "wash", "berry", "line"].map((token) => (
+              <div className="token-swatch" key={token}>
+                <div style={{ background: `var(--${token})` }} />
+                <span>--{token}</span>
+              </div>
+            ))}
           </div>
         </Container>
       </Section>

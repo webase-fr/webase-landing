@@ -30,7 +30,6 @@ async function fillExpress(user: ReturnType<typeof userEvent.setup>) {
   );
   await user.selectOptions(screen.getByLabelText(/Budget prévu/), "2000-4000");
   await user.selectOptions(screen.getByLabelText(/Mise en ligne souhaitée/), "1-3-mois");
-  await user.click(screen.getByRole("button", { name: "Continuer" }));
 }
 async function fillContactDetails(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText(/Votre nom/), "Camille Martin");
@@ -38,25 +37,25 @@ async function fillContactDetails(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole("checkbox", { name: /J’ai lu les informations/ }));
 }
 describe("Questionnaires dans le DOM, sans navigateur", () => {
-  it("propose deux formats et valide l’étape avant de continuer", async () => {
+  it("propose deux formats et valide les champs du formulaire express", async () => {
     const user = userEvent.setup();
     render(<QuoteForm />);
     await user.click(screen.getByRole("button", { name: /Commencer le brief express/ }));
-    await user.click(screen.getByRole("button", { name: "Continuer" }));
+    await user.click(screen.getByRole("button", { name: /Envoyer ma demande/ }));
     expect(screen.getByText(/Choisissez le type de projet/)).toBeVisible();
     expect(screen.getByText(/Décrivez votre projet en 20/)).toBeVisible();
     expect(submitLead).not.toHaveBeenCalled();
   });
-  it("réalise le brief express, conserve les réponses en arrière et transmet une seule demande", async () => {
+  it("réalise le brief express, permet de modifier le projet et transmet une seule demande", async () => {
     const user = userEvent.setup();
     render(<QuoteForm initialMode="express" />);
     await fillExpress(user);
     expect(screen.getByText(/1 990/)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Retour" }));
+    await user.click(screen.getByRole("radio", { name: /Une page de lancement/ }));
     expect(screen.getByLabelText(/Racontez votre projet/)).toHaveValue(
       "Un site pour présenter mon atelier et recevoir des demandes.",
     );
-    await user.click(screen.getByRole("button", { name: "Continuer" }));
+    await user.click(screen.getByRole("radio", { name: /Présenter mon activité/ }));
     await fillContactDetails(user);
     await user.click(screen.getByRole("button", { name: /Envoyer ma demande/ }));
     expect(await screen.findByRole("heading", { name: "Merci, c’est envoyé." })).toBeVisible();
@@ -137,6 +136,23 @@ describe("Questionnaires dans le DOM, sans navigateur", () => {
     await screen.findByRole("heading", { name: "Merci, c’est envoyé." });
     expect(submitLead.mock.calls[0][0].requestId).toBe(submitLead.mock.calls[1][0].requestId);
   });
+  it("prépare un brouillon sans transmission si le service est absent", async () => {
+    const user = userEvent.setup();
+    render(<QuoteForm initialMode="express" automatic={false} />);
+    await user.click(screen.getByRole("radio", { name: /Présenter mon activité/ }));
+    await user.type(
+      screen.getByLabelText(/Racontez votre projet/),
+      "Je souhaite une vitrine pour mon atelier.",
+    );
+    await fillContactDetails(user);
+    await user.click(screen.getByRole("button", { name: /Préparer mon e-mail/ }));
+    expect(screen.getByRole("alert")).toHaveTextContent("brouillon");
+    expect(screen.getByRole("link", { name: /Ouvrir ma messagerie/ })).toHaveAttribute(
+      "href",
+      expect.stringContaining("atelier"),
+    );
+    expect(submitLead).not.toHaveBeenCalled();
+  });
   it("désactive l’envoi pendant le traitement", async () => {
     let resolve: (value: unknown) => void = () => {};
     submitLead.mockImplementationOnce(
@@ -161,7 +177,7 @@ describe("Questionnaires dans le DOM, sans navigateur", () => {
     render(<ContactForm />);
     await user.type(screen.getByLabelText(/Votre nom/), "Camille Martin");
     await user.type(screen.getByLabelText(/Votre e-mail/), "camille@example.test");
-    await user.type(screen.getByLabelText(/Le sujet de votre message/), "Un premier échange");
+
     await user.type(
       screen.getByLabelText(/Votre message/),
       "Je voudrais discuter de mon nouveau site internet.",

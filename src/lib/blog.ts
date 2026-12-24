@@ -7,6 +7,7 @@ import { z } from "zod";
 const directory = path.join(process.cwd(), "src/content/posts");
 const frontmatterSchema = z.object({
   title: z.string().min(1),
+  draft: z.boolean().default(false),
   date: z.iso.date(),
   updated: z.iso.date().optional(),
   description: z.string().min(1),
@@ -25,7 +26,9 @@ export function getPostBySlug(slug: string): Post | null {
   const filename = path.join(directory, `${slug}.mdx`);
   if (!fs.existsSync(filename)) return null;
   const { data, content } = matter(fs.readFileSync(filename, "utf8"));
-  return { slug, content, frontmatter: frontmatterSchema.parse(data) };
+  const frontmatter = frontmatterSchema.parse(data);
+  if (frontmatter.draft) return null;
+  return { slug, content, frontmatter };
 }
 export function getAllPosts(): Post[] {
   if (!fs.existsSync(directory)) return [];

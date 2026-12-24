@@ -9,6 +9,7 @@ type Props = {
 };
 
 export function BriefCards({ onChoose, offer, projectType }: Props) {
+  const Heading = onChoose ? "h3" : "h2";
   return (
     <div className="brief-grid">
       {briefFormats.map((brief) => {
@@ -23,7 +24,7 @@ export function BriefCards({ onChoose, offer, projectType }: Props) {
                 <Clock3 size={14} /> {brief.duration}
               </span>
             </div>
-            <h3>{brief.title}</h3>
+            <Heading>{brief.title}</Heading>
             <p className="brief-description">{brief.description}</p>
             <ul className="brief-details">
               {brief.details.map((detail) => (

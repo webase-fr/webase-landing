@@ -3,7 +3,7 @@ import { useRef, useState, useTransition } from "react";
 import { submitLead } from "@/actions/send-email";
 import { initialActionState, type ActionState, type Lead } from "@/lib/lead-schema";
 
-export function useLeadSubmit() {
+export function useLeadSubmit(automatic = true) {
   const [state, setState] = useState<ActionState>(initialActionState);
   const [pending, startTransition] = useTransition();
   const requestId = useRef("");
@@ -14,6 +14,13 @@ export function useLeadSubmit() {
   }
   function submit(data: Lead) {
     if (inFlight.current) return;
+    if (!automatic) {
+      setState({
+        status: "draft",
+        message: "Votre brouillon est prêt. Il vous reste à l’envoyer depuis votre messagerie.",
+      });
+      return;
+    }
     inFlight.current = true;
     startTransition(async () => {
       try {

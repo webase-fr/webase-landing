@@ -9,11 +9,11 @@ export const briefFormats = [
       "Quelques mots suffisent pour ouvrir la discussion. Nous préciserons la suite ensemble.",
     details: [
       "Votre besoin, même encore flou",
-      "Votre budget et votre calendrier",
+      "Budget et délai si vous les connaissez",
       "Vos coordonnées pour en parler",
     ],
     action: "Commencer le brief express",
-    steps: "2 étapes",
+    steps: "1 formulaire",
   },
   {
     id: "complet",

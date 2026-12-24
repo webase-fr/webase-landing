@@ -2,9 +2,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 import { getService, services } from "../src/content/services";
-import { offerStartingPrices } from "../src/content/site";
+import { getAllPosts } from "../src/lib/blog";
+import { offerStartingPrices, site } from "../src/content/site";
 import { getSiteUrl, isIndexable, pageMetadata } from "../src/lib/metadata";
-import { businessNode, serviceNode } from "../src/lib/structured-data";
+import { articleNode, businessNode, serviceNode } from "../src/lib/structured-data";
 
 afterEach(() => vi.unstubAllEnvs());
 function env(values: { SITE_URL?: string; VERCEL_ENV?: string }) {
@@ -82,5 +83,34 @@ describe("données structurées", () => {
   it("chaque page porte une image de partage", () => {
     expect(pageMetadata("Test", "/test").openGraph).toHaveProperty("images");
     expect(pageMetadata("Test", "/test", undefined, false).openGraph).not.toHaveProperty("images");
+  });
+});
+
+describe("Catalogue et journal", () => {
+  it("chaque guide renvoie à des services existants et distingue studio et personne", () => {
+    const posts = getAllPosts();
+    for (const post of posts) {
+      const { author, services: related } = post.frontmatter;
+      for (const slug of related) expect(getService(slug), post.slug).toBeDefined();
+      const data = articleNode({ slug: post.slug, ...post.frontmatter });
+      expect(data).toMatchObject({
+        author: { "@type": author === site.name ? "Organization" : "Person", name: author },
+        publisher: { name: site.name },
+      });
+    }
+  });
+  it("indexe le portfolio et toutes les adresses historiques du journal", () => {
+    env({ VERCEL_ENV: "production" });
+    const addresses = sitemap().map(({ url }) => new URL(url).pathname);
+    expect(addresses).toEqual(
+      expect.arrayContaining([
+        "/realisations",
+        "/blog",
+        "/blog/prix-site-internet",
+        "/blog/referencement-local-orleans",
+        "/blog/preparer-son-projet",
+        "/blog/site-agreable-mobile",
+      ]),
+    );
   });
 });

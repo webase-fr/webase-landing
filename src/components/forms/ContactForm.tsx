@@ -6,20 +6,20 @@ import { contactSchema, validationErrors, type FieldErrors } from "@/lib/lead-sc
 import { Field, TextArea, Privacy, Honeypot, FormFeedback, FormSuccess } from "./Fields";
 import { useLeadSubmit } from "./useLeadSubmit";
 
-export function ContactForm() {
+export function ContactForm({ automatic = true }: { automatic?: boolean }) {
   const [values, setValues] = useState({
     kind: "contact" as const,
     name: "",
     email: "",
     company: "",
     phone: "",
-    subject: "",
+    subject: "Prise de contact",
     message: "",
     fax: "",
     privacy: false,
   });
   const [errors, setErrors] = useState<FieldErrors>({});
-  const { state, pending, submit, getRequestId, clearFeedback } = useLeadSubmit();
+  const { state, pending, submit, getRequestId, clearFeedback } = useLeadSubmit(automatic);
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -52,7 +52,7 @@ export function ContactForm() {
         <FormSuccess state={state} />
       </div>
     );
-  const field = (name: "name" | "email" | "company" | "phone" | "subject") => ({
+  const field = (name: "name" | "email") => ({
     id: name,
     name,
     value: values[name],
@@ -61,10 +61,7 @@ export function ContactForm() {
   });
   return (
     <form ref={formRef} noValidate method="post" onSubmit={handleSubmit} aria-busy={pending}>
-      <h2 className="form-panel-title">On fait connaissance ?</h2>
-      <p className="form-introduction">
-        Une question ou un projet à partager. Votre message arrive directement à Luis.
-      </p>
+      <h2 className="form-panel-title">Comment puis-je vous aider ?</h2>
       <p className="form-required-note">Les champs marqués d’un * sont nécessaires.</p>
       <fieldset disabled={pending} className="form-fields">
         <div className="field-grid">
@@ -84,19 +81,6 @@ export function ContactForm() {
             placeholder="camille@entreprise.fr"
           />
         </div>
-        <Field
-          {...field("company")}
-          label="Entreprise / activité"
-          autoComplete="organization"
-          maxLength={120}
-          optional
-        />
-        <Field
-          {...field("subject")}
-          label="Le sujet de votre message"
-          maxLength={120}
-          placeholder="Un site pour mon activité…"
-        />
         <TextArea
           id="message"
           name="message"
@@ -115,7 +99,14 @@ export function ContactForm() {
           error={errors.privacy || state.errors?.privacy}
         />
       </fieldset>
-      <FormFeedback state={state} />
+      <FormFeedback
+        state={state}
+        body={
+          state.status === "error" || state.status === "draft"
+            ? [values.name, values.email, values.message].join("\n")
+            : ""
+        }
+      />
       <div className="form-actions">
         <Button type="submit" disabled={pending}>
           {pending ? (
@@ -124,7 +115,7 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              Envoyer mon message <ArrowUpRight size={18} />
+              {automatic ? "Envoyer mon message" : "Préparer mon e-mail"} <ArrowUpRight size={18} />
             </>
           )}
         </Button>

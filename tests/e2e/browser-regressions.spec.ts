@@ -78,7 +78,12 @@ test("les petites impulsions de défilement restent natives et sans saut inverse
       expect(
         await page
           .locator(".site-header")
-          .evaluate((node) => Math.abs(node.getBoundingClientRect().top)),
+          .evaluate((node) =>
+            Math.abs(
+              node.getBoundingClientRect().top -
+                parseFloat(getComputedStyle(node.parentElement!).paddingTop),
+            ),
+          ),
       ).toBeLessThanOrEqual(1);
       observations.push({ route, direction, initialY, finalY, ...result });
     }

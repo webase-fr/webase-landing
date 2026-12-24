@@ -58,7 +58,7 @@ export const services = [
       "Création de site vitrine sur mesure à Orléans pour artisans, indépendants et TPE : design personnalisé, mobile, référencement local. Dès 990 € HT, devis gratuit.",
     title: ["Un site vitrine", "qui donne envie d’appeler."],
     intro:
-      "Présenter votre métier, rassurer les personnes qui vous découvrent et recevoir des demandes : je conçois et développe des sites vitrines sur mesure pour les artisans, indépendants et petites entreprises d’Orléans et du Loiret.",
+      "Je crée des sites vitrines pour les artisans, indépendants et petites entreprises d’Orléans et du Loiret. Vos visiteurs découvrent vos réalisations et savent comment vous contacter.",
     hubTitle: "Présenter votre activité.",
     summary:
       "Votre métier, votre différence et une manière simple de vous contacter. Une présence professionnelle de 1 à 8 pages pour rassurer et recevoir des demandes.",
@@ -152,7 +152,7 @@ export const services = [
       "Boutique en ligne sur mesure à Orléans : catalogue, paiement sécurisé, livraison ou retrait sur place, gestion des commandes. Cadrage précis et devis détaillé.",
     title: ["Vendre en ligne,", "sans perdre le fil."],
     intro:
-      "Commerçant, artisan ou créateur, vous voulez prendre des commandes sur internet ? Je conçois des boutiques en ligne adaptées à votre catalogue, à votre logistique et au temps que vous pouvez y consacrer chaque semaine.",
+      "Je conçois une boutique qui s’adapte à votre catalogue, à vos livraisons et au temps que vous pouvez consacrer aux commandes.",
     hubTitle: "Vendre en ligne.",
     summary:
       "Un catalogue clair, un paiement sécurisé et une gestion des commandes adaptée à votre organisation, du click & collect à l’expédition.",
@@ -237,7 +237,7 @@ export const services = [
       "Site lent, daté ou qui ne génère plus de contacts ? Audit de l’existant, refonte du design et du code, migration sans perte de référencement. Devis gratuit.",
     title: ["Refaire votre site,", "sans repartir de zéro."],
     intro:
-      "Un site qui a vieilli, qui s’affiche mal sur mobile ou qui ne vous apporte plus de demandes n’est pas forcément à jeter. Je commence par comprendre ce qui fonctionne, ce qui bloque et ce qu’il faut préserver, à commencer par votre référencement.",
+      "Je repère ce qui freine vos visiteurs sur ordinateur et sur mobile. On garde ce qui fonctionne et on prépare la transition pour préserver votre référencement.",
     hubTitle: "Donner une suite à l’existant.",
     summary:
       "Un site qui vieillit ou un parcours qui bloque ? On fait le point avant de changer les choses, en préservant ce qui fonctionne et le trafic déjà acquis.",
@@ -325,7 +325,7 @@ export const services = [
       "Applications web, logiciels métier, espaces clients, outils internes et automatisations sur mesure à Orléans. Développement full-stack TypeScript, React et Next.js.",
     title: ["Un outil taillé", "pour votre façon de travailler."],
     intro:
-      "Tableurs partagés, ressaisies, échanges d’e-mails à rallonge : quand les outils du marché ne collent pas à votre organisation, une application web sur mesure fait gagner un temps précieux. Je conçois et développe des applications fiables, accessibles depuis un navigateur, sur ordinateur comme sur mobile.",
+      "Suivre un chantier, planifier une intervention ou partager un devis avec un client depuis un navigateur. Je développe une application adaptée au travail de votre équipe, sur ordinateur et mobile.",
     hubTitle: "Répondre à un besoin précis.",
     summary:
       "Outil interne, espace client, réservation ou logiciel métier : un développement spécifique qui commence par un besoin bien défini et une première version réaliste.",
@@ -444,7 +444,7 @@ export const services = [
       "Développement d’applications mobiles iOS et Android à Orléans : cadrage, design, développement multiplateforme, publication sur l’App Store et Google Play, suivi.",
     title: ["Votre application,", "dans la poche de vos clients."],
     intro:
-      "Une application mobile se justifie quand vos utilisateurs reviennent souvent, ont besoin de notifications, de l’appareil photo, de la géolocalisation ou d’un fonctionnement hors connexion. J’accompagne la conception et le développement d’applications iOS et Android, de la première version à la publication sur les stores.",
+      "Vos clients réservent en quelques gestes. Vos équipes prennent des photos sur le terrain, même hors connexion. Je développe votre application iOS et Android et vous accompagne jusqu’à sa publication.",
     hubTitle: "Être sur l’écran d’accueil.",
     summary:
       "Une application iOS et Android pour vos clients ou vos équipes terrain, développée sur une base de code commune et publiée sur les stores à votre nom.",
@@ -570,7 +570,7 @@ export const services = [
       "Vous lancez un logiciel en ligne ? Atelier produit, MVP, plateforme SaaS, abonnements, déploiement et évolutions. Développeur full-stack à Orléans.",
     title: ["De l’idée au produit,", "une version après l’autre."],
     intro:
-      "Porteur de projet, startup ou entreprise qui veut proposer son savoir-faire sous forme de logiciel : je vous aide à transformer une idée en produit en ligne. On commence par un MVP, une première version utile et mesurable, avant d’investir dans la suite.",
+      "Je transforme votre idée en une première version du logiciel que vos clients peuvent utiliser. Leurs retours vous aident à décider où investir ensuite.",
     hubTitle: "Lancer votre produit.",
     summary:
       "Un MVP pour tester votre idée, puis une plateforme SaaS solide : comptes, abonnements, administration et déploiement continu.",
@@ -687,7 +687,7 @@ export const services = [
       "Audit SEO, optimisation technique, contenus et référencement local à Orléans : améliorez la visibilité de votre site sur Google, sans promesse irréaliste.",
     title: ["Être trouvé", "par les bons clients."],
     intro:
-      "Un beau site ne suffit pas : encore faut-il que vos futurs clients le trouvent quand ils cherchent vos services à Orléans et aux alentours. J’améliore les fondations techniques, la structure et les contenus de votre site, et je vous aide à renforcer votre présence locale.",
+      "J’améliore la structure, les contenus et la présence locale de votre site pour que vos futurs clients vous trouvent à Orléans et aux alentours.",
     hubTitle: "Être trouvé sur Google.",
     summary:
       "Audit technique, contenus utiles et référencement local : une visibilité durable sur les recherches de vos futurs clients, sans promesse irréaliste.",
@@ -735,6 +735,28 @@ export const services = [
         },
       ],
     },
+    approach: {
+      title: "De l’audit au suivi des recherches",
+      description:
+        "À la fin de l’audit, vous pouvez prendre en charge les corrections ou me les confier.",
+      steps: [
+        {
+          title: "Comprendre ce que vos clients cherchent",
+          text: "On identifie les services et les zones à privilégier, puis les pages qui attirent déjà des visites.",
+          deliverable: "Les recherches prioritaires",
+        },
+        {
+          title: "Repérer les obstacles",
+          text: "Je vérifie quelles pages Google peut explorer et comment elles répondent aux questions de vos clients.",
+          deliverable: "Un plan de corrections par priorité",
+        },
+        {
+          title: "Mesurer les changements",
+          text: "Si vous choisissez le suivi, on compare les impressions et les clics des pages retravaillées dans Search Console.",
+          deliverable: "Un suivi des pages et des requêtes",
+        },
+      ],
+    },
     faqs: [
       {
         question: "Pouvez-vous garantir la première position sur Google ?",
@@ -771,7 +793,7 @@ export const services = [
       "Maintenance de site web et d’application à Orléans : mises à jour, sauvegardes, sécurité, surveillance et performance. Dès 59 € HT par mois, périmètre au contrat.",
     title: ["Un site entretenu,", "c’est un site qui dure."],
     intro:
-      "Mises à jour, sauvegardes, certificat HTTPS, formulaire qui cesse de fonctionner sans prévenir : un site ou une application en ligne demande un entretien régulier. Je m’en occupe pour que vous puissiez vous concentrer sur votre activité, y compris pour les sites et applications développés sur mesure, souvent oubliés des formules de maintenance classiques.",
+      "Je veille aux mises à jour, aux sauvegardes et au bon fonctionnement de votre site ou application, y compris si un autre prestataire l’a développé.",
     hubTitle: "Garder un site en forme.",
     summary:
       "Mises à jour, sauvegardes, surveillance et performance : un entretien régulier pour un site rapide, sûr et disponible.",
@@ -816,6 +838,28 @@ export const services = [
         {
           label: "Un site existant",
           text: "La maintenance d’un site que je n’ai pas créé est chiffrée après un état des lieux.",
+        },
+      ],
+    },
+    approach: {
+      title: "Comment se déroule le suivi ?",
+      description:
+        "La fréquence des contrôles et les modalités d’intervention dépendent de votre contrat.",
+      steps: [
+        {
+          title: "Faire le point sur l’existant",
+          text: "On vérifie les accès, l’hébergement et les sauvegardes disponibles pour identifier les risques.",
+          deliverable: "Un état des lieux",
+        },
+        {
+          title: "Choisir les contrôles",
+          text: "On définit les fonctions critiques, du formulaire de contact au passage de commande, et les vérifications à prévoir.",
+          deliverable: "Un périmètre et une fréquence de suivi",
+        },
+        {
+          title: "Maintenir et vérifier",
+          text: "J’effectue les opérations prévues et vérifie que les parcours concernés restent utilisables. Les évolutions se décident séparément.",
+          deliverable: "Des contrôles adaptés au site",
         },
       ],
     },

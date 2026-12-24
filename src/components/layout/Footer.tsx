@@ -10,11 +10,11 @@ export function Footer() {
       <Container>
         <div className="footer-top">
           <div className="footer-about">
-            <Brand />
+            <Brand inverse />
             <p>
-              Un beau site, c’est un début.
+              Studio web indépendant
               <br />
-              Une bonne base, c’est pour longtemps.
+              Sites internet et applications sur mesure.
             </p>
             <span className="location">
               <MapPin size={14} /> Orléans, Loiret · Partout en France
@@ -38,7 +38,6 @@ export function Footer() {
                   {item.label}
                 </Link>
               ))}
-              <Link href="/blog">Le journal</Link>
             </nav>
           </div>
           <div>
@@ -65,7 +64,9 @@ export function Footer() {
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité</Link>
           </div>
-          <span className="footer-note">Pensé avec soin. Développé pour durer.</span>
+          <a className="footer-note" href="#contenu">
+            Retour en haut ↑
+          </a>
         </div>
       </Container>
     </footer>

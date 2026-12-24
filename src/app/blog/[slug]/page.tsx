@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -24,15 +25,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     post.frontmatter.title,
     `/blog/${post.slug}`,
     post.frontmatter.description,
+    false,
   );
   return {
     ...metadata,
+    authors: [
+      {
+        name: post.frontmatter.author,
+        url:
+          post.frontmatter.author === site.name
+            ? "/"
+            : post.frontmatter.author === site.owner
+              ? "/studio"
+              : undefined,
+      },
+    ],
     openGraph: {
       ...metadata.openGraph,
       type: "article",
       publishedTime: post.frontmatter.date,
       modifiedTime: post.frontmatter.updated ?? post.frontmatter.date,
       authors: [post.frontmatter.author],
+      tags: post.frontmatter.tags,
     },
   };
 }
@@ -46,7 +60,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <JsonLd data={graph(articleNode({ slug: post.slug, ...post.frontmatter }))} />
-      <header className="page-intro">
+      <header className="article-header">
         <Container className="reading-layout">
           <Breadcrumbs
             items={[
@@ -55,11 +69,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               { name: post.frontmatter.title, path: `/blog/${post.slug}` },
             ]}
           />
+          <p className="eyebrow">{post.frontmatter.tags.join(" · ") || "Journal"}</p>
           <h1 className="article-title">{post.frontmatter.title}</h1>
           <p className="intro-description">{post.frontmatter.description}</p>
           <p className="article-meta">
             <time dateTime={post.frontmatter.date}>{formatPostDate(post.frontmatter.date)}</time> ·
-            Par <Link href="/studio">{post.frontmatter.author}</Link>
+            Par{" "}
+            {post.frontmatter.author === site.owner ? (
+              <Link href="/studio">{site.owner}</Link>
+            ) : (
+              post.frontmatter.author
+            )}{" "}
+            · {Math.ceil(post.content.split(/\s+/).length / 220)} min de lecture
             {post.frontmatter.updated && post.frontmatter.updated !== post.frontmatter.date && (
               <>
                 {" "}
@@ -80,7 +101,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </Container>
       </Section>
       {related.length > 0 && (
-        <Section>
+        <Section className="further">
           <Container>
             <SectionHeading eyebrow="Passer à l’action" title="Les services liés à cet article." />
             <ServiceCards items={related} />

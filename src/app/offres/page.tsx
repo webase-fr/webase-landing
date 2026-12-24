@@ -29,12 +29,11 @@ export default function OffersPage() {
         eyebrowInTitle
         title={
           <>
-            La bonne dimension.
-            <br />
-            <span>Le juste investissement.</span>
+            Combien coûte <br />
+            <em>votre site ?</em>
           </>
         }
-        description="Chaque activité n’a pas besoin du même site. Trois points de départ clairs, un devis détaillé et la liberté de choisir la suite."
+        description="Une page pour lancer une offre, cinq pour détailler vos services, ou un site que vous mettez à jour vous-même. La création se paie une fois, sans abonnement imposé."
       />
       <Section className="section--top-small">
         <Container>
@@ -50,11 +49,11 @@ export default function OffersPage() {
         <Container>
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Tout est posé sur la table</p>
+              <p className="eyebrow">Le détail du devis</p>
               <h2>
-                Ce qui est compris.
+                Les frais inclus
                 <br />
-                Ce qui se prévoit.
+                <em>et les frais à prévoir.</em>
               </h2>
             </div>
           </div>
@@ -129,8 +128,8 @@ export default function OffersPage() {
         <Container>
           <div className="custom-offer">
             <div>
-              <p className="eyebrow">Votre besoin sort du cadre ?</p>
-              <h2>Alors, parlons-en.</h2>
+              <p className="eyebrow">Projets sur mesure</p>
+              <h2>Boutiques et applications</h2>
               <p>
                 <Link href="/services/refonte-site-internet">Refonte</Link>,{" "}
                 <Link href="/services/creation-site-e-commerce">boutique en ligne</Link>,{" "}

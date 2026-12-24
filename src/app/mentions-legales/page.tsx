@@ -12,6 +12,7 @@ export default function LegalPage() {
   const host = process.env.HOSTING_NAME;
   const hostAddress = process.env.HOSTING_ADDRESS;
   const hostContact = process.env.HOSTING_CONTACT;
+  const vercel = process.env.VERCEL === "1" || process.env.VERCEL_ENV === "production";
   return (
     <>
       <PageIntro
@@ -57,6 +58,14 @@ export default function LegalPage() {
               {hostAddress}
               <br />
               {hostContact}
+            </p>
+          ) : vercel ? (
+            <p>
+              Vercel Inc.
+              <br />
+              440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis
+              <br />
+              <a href="https://vercel.com/contact">Contacter Vercel</a>
             </p>
           ) : (
             <p>Les coordonnées de l’hébergeur seront précisées lors de la mise en ligne du site.</p>

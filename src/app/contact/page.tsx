@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import { mailReady } from "@/lib/server/delivery-config";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FormSidebar } from "@/components/forms/FormSidebar";
 import { Container } from "@/components/ui/Container";
@@ -7,24 +9,21 @@ export const metadata = pageMetadata(
   "/contact",
   "Une question, une idée de site ou d’application ? Écrivez directement à Luis Doudeau, développeur web indépendant à Orléans. Réponse personnelle, sans engagement.",
 );
-export default function ContactPage() {
+export default async function ContactPage() {
+  await connection();
   return (
     <section className="form-page">
       <Container className="form-layout">
         <FormSidebar
           title={
             <>
-              Un bon projet
-              <br />
-              commence par
-              <br />
-              <span>un échange.</span>
+              Écrire au <em>studio.</em>
             </>
           }
-          description="Vous avez une question, une idée ou un site à améliorer ? Écrivez-moi simplement. On voit ensemble comment avancer."
+          description="Une question sur votre site, une idée d’application ou une demande de maintenance ? Je vous répondrai personnellement."
         />
         <div className="form-panel">
-          <ContactForm />
+          <ContactForm automatic={mailReady()} />
         </div>
       </Container>
     </section>

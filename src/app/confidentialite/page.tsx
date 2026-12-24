@@ -13,8 +13,8 @@ export default function PrivacyPage() {
     <>
       <PageIntro
         eyebrow="Vos données"
-        title="Simplement, en confiance."
-        description="Ce que Webase utilise, pourquoi, et comment exercer vos droits. Version du 7 septembre 2026."
+        title="Confidentialité."
+        description="Ce que Webase utilise, pourquoi, et comment exercer vos droits. Version du 24 décembre 2026."
       />
       <Section className="section--top-small">
         <Container className="reading-layout prose">
@@ -26,11 +26,12 @@ export default function PrivacyPage() {
           </p>
           <h2>Les informations demandées</h2>
           <p>
-            Le formulaire de contact recueille votre nom, votre e-mail, votre sujet et votre
-            message. Le questionnaire de devis recueille aussi votre type de projet, votre budget
-            indicatif et votre calendrier. Le brief complet ajoute votre activité, vos clients, vos
-            objectifs, vos contenus et fonctionnalités souhaitées. Le nom de l’entreprise, le
-            téléphone et les autres champs indiqués comme facultatifs restent optionnels.
+            Le formulaire de contact recueille votre nom, votre e-mail et votre message. Le
+            questionnaire de devis recueille aussi votre type de projet, votre budget indicatif et
+            votre calendrier si vous les connaissez. Le brief complet ajoute votre activité, vos
+            clients, vos objectifs, vos contenus et fonctionnalités souhaitées. Le nom de
+            l’entreprise, le téléphone et les autres champs indiqués comme facultatifs restent
+            optionnels.
           </p>
           <p>
             Les champs marqués d’un astérisque sont nécessaires pour traiter votre demande. Évitez
@@ -51,12 +52,12 @@ export default function PrivacyPage() {
           </p>
           <h2>Où vont les réponses ?</h2>
           <p>
-            Vos réponses sont envoyées à Luis Doudeau par e-mail. Resend intervient pour l’envoi
-            transactionnel et Google pour la réception dans la messagerie du studio. L’hébergeur
-            traite techniquement la requête. Upstash peut conserver temporairement des compteurs de
-            protection contre les abus, associés à une empreinte de l’adresse e-mail et, si
-            l’hébergement le permet, de l’adresse IP. Les réponses du questionnaire ne sont pas
-            stockées dans ces compteurs.
+            Vos réponses sont envoyées à Luis Doudeau par e-mail. Resend ou le serveur de messagerie
+            configuré intervient pour l’envoi transactionnel et Google pour la réception dans la
+            messagerie du studio. L’hébergeur traite techniquement la requête. Upstash peut
+            conserver temporairement des compteurs de protection contre les abus, associés à une
+            empreinte de l’adresse e-mail et, si l’hébergement le permet, de l’adresse IP. Les
+            réponses du questionnaire ne sont pas stockées dans ces compteurs.
           </p>
           <p>
             Certains prestataires peuvent traiter des données hors de l’Union européenne. Leurs

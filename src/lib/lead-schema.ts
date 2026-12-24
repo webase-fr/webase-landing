@@ -21,6 +21,7 @@ export const budgets = [
   { value: "a-definir", label: "À définir ensemble" },
 ] as const;
 export const deadlines = [
+  { value: "a-definir", label: "À définir ensemble" },
   { value: "flexible", label: "Je suis flexible" },
   { value: "1-mois", label: "Dans le mois" },
   { value: "1-3-mois", label: "Dans 1 à 3 mois" },
@@ -101,7 +102,7 @@ export const commonFields = {
 export const contactSchema = z.object({
   ...commonFields,
   kind: z.literal("contact"),
-  subject: singleLine(2, 120),
+  subject: singleLine(2, 120).default("Prise de contact"),
   message: z
     .string()
     .trim()
@@ -186,7 +187,7 @@ export type Quote = z.infer<typeof quoteSchema>;
 export type Lead = Contact | Quote;
 export type FieldErrors = Record<string, string>;
 export type ActionState = {
-  status: "idle" | "error" | "success";
+  status: "idle" | "error" | "success" | "local" | "draft";
   message: string;
   errors?: FieldErrors;
   reference?: string;

@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Ouvrir http://localhost:3000. Aucun secret n’est requis pour parcourir le site. Les formulaires affichent une erreur réelle tant que le service mail n’est pas configuré.
+Ouvrir http://localhost:3000. Aucun secret n’est requis pour parcourir le site. Si la configuration de transmission est absente, le formulaire prépare un brouillon à expédier manuellement. Aucun succès de transmission n’est affiché.
 
 ## Commandes
 
@@ -50,7 +50,7 @@ src/components/ui/       Primitives du design system
 src/components/layout/   Navigation et footer
 src/components/sections/ Sections réutilisées
 src/components/forms/    Contrôles et questionnaires
-src/components/projects/ Cartes de réalisations
+src/components/projects/ Galerie de réalisations
 src/content/             Identité, offres, projets et articles locaux
 src/lib/                 Validation et estimation partagées
 src/lib/server/          Mail et protection, jamais envoyés au navigateur
@@ -68,19 +68,19 @@ Next.js App Router, React, TypeScript strict et Tailwind sont conservés. Les pa
 - Pages de services (`/services/<slug>`) : `src/content/services.ts`. Une entrée = une page, une intention de recherche. Voir [la stratégie SEO](docs/SEO.md) avant d’en ajouter.
 - Profils publics (LinkedIn, GitHub, Malt, fiche Google…) : `site.profiles`, repris dans les données structurées.
 - Prix de départ : `offerStartingPrices` dans ce même fichier, communs aux offres et à l’estimation.
-- Présentation des briefs : `src/content/briefs.ts` et `BriefCards`, partagés entre l’accueil, la page d’estimation et le changement de format.
+- Présentation des briefs : `src/content/briefs.ts` et `BriefCards`, utilisés pour la sélection du format sur la page d’estimation.
 - Aide au choix des offres : `src/lib/offer-finder.ts`. Le tarif vient toujours des offres ; aucun prix supplémentaire à synchroniser.
 - Couleurs, échelles et rayons : `src/styles/tokens.css`.
 - Styles partagés : `src/styles/*.css`, assemblés par `src/app/globals.css`.
 - Projets : `src/content/projects.ts` et `public/projects/`.
-- Articles : `src/content/posts/*.mdx`. Uniquement du contenu local de confiance ; pas de MDX provenant de visiteurs.
+- Articles et brouillons selon [le guide du journal](docs/JOURNAL.md) dans `src/content/posts/*.mdx`. Uniquement du contenu local de confiance ; pas de MDX provenant de visiteurs.
 - Règles des questionnaires : `src/lib/lead-schema.ts`.
 - Calcul indicatif : `src/lib/estimate.ts`.
 
 ## Parcours clients
 
-- L’accueil donne accès aux deux briefs dans la section « Votre projet », également ciblée par son bouton principal.
-- `/estimation` présente les formats, leur durée, les informations attendues et la suite de la demande. `?format=express` ouvre les deux étapes ; `?format=complet` ouvre les cinq étapes.
+- Le bouton principal ouvre le brief express en un écran. Le bloc de fin de page conserve les deux formats et le contact direct.
+- `/estimation` présente les formats, leur durée, les informations attendues et la suite de la demande. `?format=express` ouvre un seul formulaire avec budget et délai facultatifs ; `?format=complet` ouvre les cinq étapes.
 - L’aide au choix de `/offres` fonctionne sans compte, coordonnées ni stockage. Elle oriente selon le besoin et l’autonomie éditoriale, puis préremplit le brief. Une refonte, des fonctions complexes ou un besoin incertain restent à cadrer personnellement.
 - Les offres peuvent être transmises avec `?offre=essentiel|vitrine|evolutif`. Les paramètres sont validés ; le visiteur peut modifier son périmètre dans le questionnaire.
 - La réservation de rendez-vous pourra pointer vers un véritable agenda une fois le lien du studio fourni. Aucun créneau ni lien de réservation fictif n’est publié.
@@ -92,16 +92,16 @@ Next.js App Router, React, TypeScript strict et Tailwind sont conservés. Les pa
 - [Ajouter une réalisation](docs/PROJECTS.md)
 - [Activer la réception des demandes](docs/MAILING.md)
 - [Résultats et limites des vérifications](docs/VERIFICATION.md)
-- [Revue technique et décision de mise en production](docs/REVUE-PRODUCTION.md)
+- [Historique de la revue de septembre 2026](docs/REVUE-PRODUCTION.md)
 - [Stratégie SEO, architecture et actions externes](docs/SEO.md)
 
 ## Mise en ligne
 
-Le domaine public confirmé est **https://webase.fr**. La configuration locale le renseigne dans `SITE_URL` ; reporter cette valeur dans l’environnement de production avant le build. Le sous-domaine `mail.webase.fr` est prévu pour l’expédition via Resend et reste à vérifier chez le fournisseur.
+Le domaine public confirmé est **https://webase.fr**. La configuration locale le renseigne dans `SITE_URL` ; reporter cette valeur dans l’environnement de production avant le build. Le sous-domaine `mail.webase.fr` est prévu pour l’expédition via Resend et reste à vérifier chez le fournisseur. Les clés et les contrôles sont décrits dans [le guide de réception](docs/MAILING.md).
 
 Le site requiert un hébergement Next.js avec runtime Node.js et Server Actions ; l’export HTML statique ne suffit pas aux formulaires. Aucun service n’est provisionné et aucun déploiement n’est déclenché par le dépôt.
 
-Renseigner le domaine public, la configuration Resend, Redis et les coordonnées de l’hébergeur dans l’environnement, exécuter `pnpm preflight`, puis `pnpm check && pnpm build`. Garder les secrets côté serveur.
+Renseigner le domaine public, la configuration Resend ou SMTP, Redis et les coordonnées de l’hébergeur dans l’environnement, exécuter `pnpm preflight`, puis `pnpm check && pnpm build`. Garder les secrets côté serveur.
 
 Indexation : sur Vercel, seule la production (`VERCEL_ENV=production`) est indexable, même sans `SITE_URL` ; les prévisualisations restent en `noindex` avec un `robots.txt` bloquant. Hors Vercel, `SITE_URL` vide désactive l’indexation et produit un sitemap vide. Les canonicals pointent toujours vers `https://webase.fr` (ou `SITE_URL` s’il est défini). Les informations légales d’hébergement sont issues de `HOSTING_NAME`, `HOSTING_ADDRESS` et `HOSTING_CONTACT` au build.
 

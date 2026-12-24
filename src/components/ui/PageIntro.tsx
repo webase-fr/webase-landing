@@ -24,18 +24,24 @@ export function PageIntro({
     <header className="page-intro">
       <Container>
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-        {eyebrowInTitle ? (
-          <h1>
-            <span className="eyebrow">{eyebrow}</span> {title}
-          </h1>
-        ) : (
-          <>
-            <p className="eyebrow">{eyebrow}</p>
-            <h1>{title}</h1>
-          </>
-        )}
-        <p className="intro-description">{description}</p>
-        {children}
+        <div className="intro-grid">
+          <div>
+            {eyebrowInTitle ? (
+              <h1>
+                <span className="eyebrow">{eyebrow}</span> {title}
+              </h1>
+            ) : (
+              <>
+                <p className="eyebrow">{eyebrow}</p>
+                <h1>{title}</h1>
+              </>
+            )}
+          </div>
+          <div>
+            <p className="intro-description">{description}</p>
+            {children}
+          </div>
+        </div>
       </Container>
     </header>
   );

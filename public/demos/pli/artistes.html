@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Artistes — Pli Sonore · Label indépendant</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body class="p2">
+    <header>
+      <a class="logo" href="index.html" aria-label="Pli Sonore · Accueil">
+        <svg aria-hidden="true" class="rings" viewBox="0 0 62 44">
+          <ellipse
+            cx="12"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 12 22)"
+          />
+          <ellipse
+            cx="21"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 21 22)"
+          />
+          <ellipse
+            cx="30"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 30 22)"
+          />
+          <ellipse
+            cx="39"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 39 22)"
+          />
+          <ellipse
+            cx="48"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 48 22)"
+          />
+        </svg>
+        pli sonore
+      </a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="disques.html">Disques</a>
+        <a href="artistes.html" aria-current="page">Artistes</a>
+        <a href="agenda.html">Agenda</a>
+      </nav>
+      <div class="actions">
+        <a class="btn" href="label.html">
+          Le label
+          <svg aria-hidden="true" class="arr" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+        <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+      </div>
+    </header>
+    <main>
+      <section class="padded">
+        <h1>Artistes</h1>
+        <section class="musician">
+          <img src="assets/studio.webp" alt="Lio Venn — univers musical" />
+          <div>
+            <div class="mono">01 &nbsp; / &nbsp; Marseille</div>
+            <h2>Lio Venn</h2>
+            <p>
+              Des accords de piano électrique, un magnétophone de poche et des bouts de conversations
+              captés sur le port. Lio compose au petit matin, entre le dernier bus et le premier café.
+            </p>
+            <button class="btn" data-track="0">
+              <svg aria-hidden="true" class="triangle" viewBox="0 0 24 24">
+                <path d="M5 3 21 12 5 21Z" /></svg
+              ><svg aria-hidden="true" class="pause" viewBox="0 0 24 24">
+                <path d="M5 3h5v18H5zm9 0h5v18h-5z" />
+              </svg>
+              <span>Écouter</span>
+            </button>
+          </div>
+        </section>
+        <section class="musician">
+          <img src="assets/scene.webp" alt="Mica Nord — univers musical" />
+          <div>
+            <div class="mono">02 &nbsp; / &nbsp; Lille</div>
+            <h2>Mica Nord</h2>
+            <p>
+              Le duo construit ses morceaux à quatre mains autour d’une boîte à rythmes. Deux basses au
+              premier plan, des claviers qui se répondent et beaucoup d’espace entre les deux.
+            </p>
+            <button class="btn" data-track="1">
+              <svg aria-hidden="true" class="triangle" viewBox="0 0 24 24">
+                <path d="M5 3 21 12 5 21Z" /></svg
+              ><svg aria-hidden="true" class="pause" viewBox="0 0 24 24">
+                <path d="M5 3h5v18H5zm9 0h5v18h-5z" />
+              </svg>
+              <span>Écouter</span>
+            </button>
+          </div>
+        </section>
+        <section class="musician">
+          <img src="assets/platine.webp" alt="Juno Plage — univers musical" />
+          <div>
+            <div class="mono">03 &nbsp; / &nbsp; Rennes</div>
+            <h2>Juno Plage</h2>
+            <p>
+              Derrière les nappes nocturnes de Juno Plage se cache une collection de cassettes
+              familiales. Le souffle des bandes s’invite jusque dans les silences.
+            </p>
+            <button class="btn" data-track="2">
+              <svg aria-hidden="true" class="triangle" viewBox="0 0 24 24">
+                <path d="M5 3 21 12 5 21Z" /></svg
+              ><svg aria-hidden="true" class="pause" viewBox="0 0 24 24">
+                <path d="M5 3h5v18H5zm9 0h5v18h-5z" />
+              </svg>
+              <span>Écouter</span>
+            </button>
+          </div>
+        </section>
+      </section>
+      <aside class="player" aria-label="Lecteur audio">
+        <audio preload="none" src="assets/extrait0.mp3"></audio>
+        <img class="thumb" src="assets/pochette0.svg" alt="" />
+        <div class="now">
+          <b>Nappe solaire</b>
+          <span>Lio Venn</span>
+        </div>
+        <div class="transport">
+          <button class="prev" aria-label="Extrait précédent">
+            <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+              <path d="M4 4h3v16H4zm16 0v16L7 12z" />
+            </svg>
+          </button>
+          <button class="play" aria-label="Lecture">
+            <svg aria-hidden="true" class="triangle" viewBox="0 0 24 24">
+              <path d="M5 3 21 12 5 21Z" /></svg
+            ><svg aria-hidden="true" class="pause" viewBox="0 0 24 24">
+              <path d="M5 3h5v18H5zm9 0h5v18h-5z" />
+            </svg>
+          </button>
+          <button class="next" aria-label="Extrait suivant">
+            <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+              <path d="M17 4h3v16h-3zM4 4v16l13-8z" />
+            </svg>
+          </button>
+        </div>
+        <span class="elapsed">0:00</span>
+        <input aria-label="Position de lecture" class="seek" type="range" min="0" max="1000" value="0" />
+        <span class="total">0:18</span>
+        <button aria-pressed="false" aria-label="Couper le son" class="mute">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M2 9h5l6-5v16l-6-5H2Z" />
+            <path
+              stroke="currentColor"
+              stroke-width="1.5"
+              fill="none"
+              d="M16 8Q20 12 16 16M19 5Q25 12 19 19"
+            />
+          </svg>
+        </button>
+      </aside>
+    </main>
+    <footer>
+      <a class="logo" href="index.html" aria-label="Pli Sonore · Accueil">
+        <svg aria-hidden="true" class="rings" viewBox="0 0 62 44">
+          <ellipse
+            cx="12"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 12 22)"
+          />
+          <ellipse
+            cx="21"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 21 22)"
+          />
+          <ellipse
+            cx="30"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 30 22)"
+          />
+          <ellipse
+            cx="39"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 39 22)"
+          />
+          <ellipse
+            cx="48"
+            cy="22"
+            rx="9"
+            ry="19"
+            stroke="currentColor"
+            stroke-width="3.1"
+            fill="none"
+            transform="rotate(18 48 22)"
+          />
+        </svg>
+        pli sonore
+      </a>
+      <nav aria-label="Pied de page">
+        <a href="disques.html">Disques</a>
+        <a href="artistes.html" aria-current="page">Artistes</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="label.html">Le label</a>
+      </nav>
+      <small>Marseille • Démos audio originales · Concept fictif par Webase</small>
+    </footer>
+  </body>
+</html>

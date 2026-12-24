@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { quoteSummaryRows } from "@/lib/quote-summary";
 import { offers } from "@/content/site";
 import {
   budgets,
@@ -59,8 +60,11 @@ const contactStep: Step = {
   fields: ["name", "email", "company", "phone", "privacy"],
 };
 const expressSteps: Step[] = [
-  { ...projectStep, fields: [...projectStep.fields, "budget", "deadline"], id: "express" },
-  contactStep,
+  {
+    ...projectStep,
+    fields: [...projectStep.fields, "budget", "deadline", ...contactStep.fields],
+    id: "express",
+  },
 ];
 const completeSteps: Step[] = [
   {
@@ -80,10 +84,12 @@ const completeSteps: Step[] = [
   contactStep,
 ];
 export function QuoteForm({
+  automatic = true,
   initialMode,
   initialOffer,
   initialType,
 }: {
+  automatic?: boolean;
   initialMode?: string;
   initialOffer?: string;
   initialType?: string;
@@ -106,8 +112,8 @@ export function QuoteForm({
     projectType:
       validType ??
       (selectedOffer ? (selectedOffer.id === "essentiel" ? "landing" : "vitrine") : ""),
-    budget: "",
-    deadline: "",
+    budget: initialMode === "express" ? "a-definir" : "",
+    deadline: initialMode === "express" ? "a-definir" : "",
     description: "",
     activity: "",
     audience: "",
@@ -127,7 +133,7 @@ export function QuoteForm({
     notes: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
-  const { state, pending, submit, getRequestId, clearFeedback } = useLeadSubmit();
+  const { state, pending, submit, getRequestId, clearFeedback } = useLeadSubmit(automatic);
   const heading = useRef<HTMLHeadingElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -170,17 +176,41 @@ export function QuoteForm({
   }
   function chooseMode(next: Quote["mode"]) {
     hasInteracted.current = true;
+    if (next === "express")
+      setValues((prev) => ({
+        ...prev,
+        pages: prev.projectType === "landing" ? "1" : "",
+        features: selectedOffer?.id === "evolutif" && prev.projectType === "vitrine" ? ["cms"] : [],
+        budget: prev.budget || "a-definir",
+        deadline: prev.deadline || "a-definir",
+      }));
     setMode(next);
     setStepIndex(0);
     setErrors({});
     clearFeedback();
   }
+  function submission() {
+    const data = { ...values, mode, requestId: getRequestId() };
+    // A previous detailed draft must not silently travel with an express request.
+    return mode === "complet"
+      ? data
+      : {
+          ...data,
+          activity: "",
+          audience: "",
+          objectives: [],
+          content: "",
+          references: "",
+          notes: "",
+          company: "",
+          phone: "",
+          existingUrl: values.projectType === "refonte" ? values.existingUrl : "",
+          budget: values.budget || "a-definir",
+          deadline: values.deadline || "a-definir",
+        };
+  }
   function validateCurrent(): boolean {
-    const result = quoteSchema.safeParse({
-      ...values,
-      mode,
-      requestId: getRequestId(),
-    });
+    const result = quoteSchema.safeParse(submission());
     const allErrors = isLast
       ? result.success
         ? {}
@@ -217,11 +247,7 @@ export function QuoteForm({
       setStepIndex((index) => index + 1);
       return;
     }
-    const parsed = quoteSchema.safeParse({
-      ...values,
-      mode,
-      requestId: getRequestId(),
-    });
+    const parsed = quoteSchema.safeParse(submission());
     if (parsed.success) submit(parsed.data);
   }
   const error = (field: string) => errors[field] || state.errors?.[field];
@@ -257,7 +283,8 @@ export function QuoteForm({
     <form ref={formRef} noValidate method="post" onSubmit={next} aria-busy={pending}>
       <div className="form-progress-header">
         <span>
-          Brief {mode} · Étape {stepIndex + 1} sur {steps.length}
+          Brief {mode}
+          {mode === "complet" && ` · Étape ${stepIndex + 1} sur ${steps.length}`}
         </span>
         <button
           type="button"
@@ -272,23 +299,30 @@ export function QuoteForm({
           Changer de format
         </button>
       </div>
-      <div
-        className="progress-track"
-        role="progressbar"
-        aria-label="Progression du questionnaire"
-        aria-valuemin={0}
-        aria-valuemax={steps.length}
-        aria-valuenow={stepIndex + 1}
-      >
+      {mode === "complet" && (
         <div
-          className="progress-fill"
-          style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
-        />
-      </div>
+          className="progress-track"
+          role="progressbar"
+          aria-label="Progression du questionnaire"
+          aria-valuemin={0}
+          aria-valuemax={steps.length}
+          aria-valuenow={stepIndex + 1}
+        >
+          <div
+            className="progress-fill"
+            style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
+          />
+        </div>
+      )}
       <h2 ref={heading} tabIndex={-1} className="form-step-title">
         {currentStep.title}
       </h2>
-      <p className="form-step-description">{currentStep.description}</p>
+      {mode === "complet" && <p className="form-step-description">{currentStep.description}</p>}
+      {mode === "express" && selectedOffer && values.pages && (
+        <p className="form-step-description">
+          Offre choisie — {selectedOffer.name} · dès {formatPrice(selectedOffer.price)} HT
+        </p>
+      )}
       <p className="form-required-note">
         * Informations nécessaires · Les autres champs sont facultatifs.
       </p>
@@ -326,7 +360,13 @@ export function QuoteForm({
               name="projectType"
               value={values.projectType}
               options={projectTypes}
-              onChange={(value) => change("projectType", value as Draft["projectType"])}
+              onChange={(value) => {
+                if (mode === "express" && value !== values.projectType) {
+                  change("pages", "");
+                  change("features", []);
+                }
+                change("projectType", value as Draft["projectType"]);
+              }}
               error={error("projectType")}
             />
             <TextArea
@@ -399,6 +439,7 @@ export function QuoteForm({
           <div className="field-grid">
             <Select
               id="budget"
+              optional={mode === "express"}
               label="Budget prévu (HT)"
               options={budgets}
               value={values.budget}
@@ -407,6 +448,7 @@ export function QuoteForm({
             />
             <Select
               id="deadline"
+              optional={mode === "express"}
               label="Mise en ligne souhaitée"
               options={deadlines}
               value={values.deadline}
@@ -417,31 +459,37 @@ export function QuoteForm({
         )}
         {isLast && (
           <>
-            <div className="estimate-result">
-              <span>Premier repère · sans engagement</span>
-              <strong>
-                {estimate
-                  ? `${formatPrice(estimate.min)} à ${formatPrice(estimate.max)} HT`
-                  : "Un chiffrage personnalisé"}
-              </strong>
-              <p>
-                {estimate
-                  ? "Fourchette indicative calculée à partir du périmètre décrit, hors contenus, domaine, hébergement et licences. Elle sera confirmée ou ajustée après notre échange."
-                  : "Votre besoin demande un échange pour définir les fonctionnalités, le périmètre et le budget. Un prix automatique serait trop approximatif."}
-              </p>
-            </div>
-            <QuoteSummary values={values} mode={mode} />
-            <div className="summary-edit">
-              <button
-                type="button"
-                onClick={() => {
-                  hasInteracted.current = true;
-                  setStepIndex(0);
-                }}
-              >
-                Modifier mes réponses <ArrowLeft size={13} />
-              </button>
-            </div>
+            {values.projectType && (
+              <div className="estimate-result" aria-live="polite">
+                <span>Premier repère · sans engagement</span>
+                <strong>
+                  {estimate
+                    ? `${formatPrice(estimate.min)} à ${formatPrice(estimate.max)} HT`
+                    : "Un chiffrage personnalisé"}
+                </strong>
+                <p>
+                  {estimate
+                    ? "Fourchette indicative calculée à partir du périmètre décrit, hors contenus, domaine, hébergement et licences. Elle sera confirmée ou ajustée après notre échange."
+                    : "Votre besoin demande un échange pour définir les fonctionnalités, le périmètre et le budget. Un prix automatique serait trop approximatif."}
+                </p>
+              </div>
+            )}
+            {mode === "complet" && (
+              <>
+                <QuoteSummary values={values} mode={mode} />
+                <div className="summary-edit">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hasInteracted.current = true;
+                      setStepIndex(0);
+                    }}
+                  >
+                    Modifier mes réponses <ArrowLeft size={13} />
+                  </button>
+                </div>
+              </>
+            )}
             <div className="field-grid">
               <Field
                 {...input("name")}
@@ -459,23 +507,25 @@ export function QuoteForm({
                 placeholder="camille@entreprise.fr"
               />
             </div>
-            <div className="field-grid">
-              <Field
-                {...input("company")}
-                label="Entreprise / activité"
-                autoComplete="organization"
-                maxLength={120}
-                optional
-              />
-              <Field
-                {...input("phone")}
-                label="Téléphone"
-                type="tel"
-                autoComplete="tel"
-                maxLength={25}
-                optional
-              />
-            </div>
+            {mode === "complet" && (
+              <div className="field-grid">
+                <Field
+                  {...input("company")}
+                  label="Entreprise / activité"
+                  autoComplete="organization"
+                  maxLength={120}
+                  optional
+                />
+                <Field
+                  {...input("phone")}
+                  label="Téléphone"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={25}
+                  optional
+                />
+              </div>
+            )}
             <Privacy
               checked={values.privacy}
               onChange={(value) => change("privacy", value)}
@@ -485,7 +535,28 @@ export function QuoteForm({
         )}
         <Honeypot value={values.fax} onChange={(value) => change("fax", value)} />
       </fieldset>
-      <FormFeedback state={state} />
+      <FormFeedback
+        state={state}
+        body={
+          state.status === "error" || state.status === "draft"
+            ? [
+                values.name,
+                values.email,
+                ...(mode === "complet" ? [values.company, values.phone] : []),
+                ...quoteSummaryRows({
+                  ...values,
+                  mode,
+                  existingUrl:
+                    mode === "complet" || values.projectType === "refonte"
+                      ? values.existingUrl
+                      : "",
+                }).map(([k, v]) => k + " — " + v),
+              ]
+                .filter(Boolean)
+                .join("\n")
+            : ""
+        }
+      />
       <div className="form-actions">
         {stepIndex > 0 && (
           <Button
@@ -508,7 +579,7 @@ export function QuoteForm({
             </>
           ) : isLast ? (
             <>
-              Envoyer ma demande <Check size={17} />
+              {automatic ? "Envoyer ma demande" : "Préparer mon e-mail"} <Check size={17} />
             </>
           ) : (
             <>

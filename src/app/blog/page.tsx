@@ -16,24 +16,30 @@ export default function BlogPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Le journal"
+        breadcrumbs={[
+          { name: "Accueil", path: "/" },
+          { name: "Journal", path: "/blog" },
+        ]}
+        eyebrow="Conseils en création de sites et d’applications"
+        eyebrowInTitle
         title={
           <>
-            Comprendre avant
-            <br />
-            <span>de se lancer.</span>
+            Le <em>journal.</em>
           </>
         }
-        description="Quelques repères pour préparer votre projet, poser les bonnes questions et avancer avec une idée plus claire de la suite."
+        description="Des notes de terrain pour estimer un budget, préparer une refonte et rendre votre activité plus facile à trouver."
       />
       <Section className="section--top-small">
         <Container>
           <div className="journal-list">
             {posts.map((post) => (
               <Link href={`/blog/${post.slug}`} className="journal-card" key={post.slug}>
-                <time dateTime={post.frontmatter.date}>
-                  {formatPostDate(post.frontmatter.date)}
-                </time>
+                <div>
+                  <span className="eyebrow">{post.frontmatter.tags[0] ?? "Webase"}</span>
+                  <time dateTime={post.frontmatter.date}>
+                    {formatPostDate(post.frontmatter.date)}
+                  </time>
+                </div>
                 <div>
                   <h2>{post.frontmatter.title}</h2>
                   <p>{post.frontmatter.description}</p>

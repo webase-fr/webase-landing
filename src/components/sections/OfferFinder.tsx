@@ -67,7 +67,7 @@ export function OfferFinder() {
             <>
               <div>
                 <p className="eyebrow">Votre point de départ</p>
-                <h3>{result.title}</h3>
+                <h2>{result.title}</h2>
                 <p>{result.reason}</p>
                 {result.offer && (
                   <strong className="finder-price">

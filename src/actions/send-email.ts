@@ -49,7 +49,17 @@ export async function submitLead(input: unknown): Promise<ActionState> {
           "Plusieurs demandes ont déjà été envoyées. Patientez une heure avant de réessayer.",
       };
     const delivered = await sendLeadEmail(lead);
-    // Acceptance by the provider is required. Inbox delivery is checked in its dashboard.
+    if (
+      process.env.NODE_ENV !== "production" &&
+      process.env.MAIL_TRANSPORT === "smtp" &&
+      process.env.SMTP_HOST === "127.0.0.1"
+    )
+      return {
+        status: "local",
+        message:
+          "Message reçu par le serveur SMTP local de test. Aucun envoi vers la boîte du studio.",
+        reference: delivered.reference,
+      };
     return {
       status: "success",
       message: "Votre demande a été transmise au studio.",
@@ -66,8 +76,9 @@ export async function submitLead(input: unknown): Promise<ActionState> {
     console.error("[webase:lead]", code);
     return {
       status: "error",
-      message:
-        "L’envoi n’a pas pu être confirmé. Vos réponses sont conservées sur cette page : réessayez dans quelques instants. Vous pouvez aussi écrire à luis.doudeau@gmail.com.",
+      message: code.includes("CONFIG")
+        ? "La transmission automatique est indisponible. Aucune demande envoyée."
+        : "La transmission n’a pas pu être confirmée. Vos réponses sont conservées sur cette page.",
     };
   }
 }

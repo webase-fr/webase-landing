@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Réserver — Pomora · Trattoria italienne</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body class="p4">
+    <header>
+      <a class="logo" href="index.html" aria-label="Pomora · Accueil">
+        <svg aria-hidden="true" class="tomato" viewBox="0 0 100 94">
+          <path d="M50 25C8 6 -4 73 32 85Q50 93 68 85C104 73 92 6 50 25Z" />
+          <g stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round">
+            <path d="M23 18Q38 12 51 24Q47 15 53 5M51 24Q60 13 74 14" />
+          </g>
+          <path fill="var(--bg)" d="M49 25 28 28 43 29 38 38 51 30 63 36 58 29 72 26Z" />
+          <g fill="var(--bg)">
+            <ellipse cx="39" cy="50" rx="3.1" ry="7" />
+            <ellipse cx="61" cy="50" rx="3.1" ry="7" />
+          </g>
+          <path
+            stroke="var(--bg)"
+            stroke-width="3"
+            fill="none"
+            stroke-linecap="round"
+            d="M33 62Q50 81 67 62M29 64l6-5M65 59l6 5"
+          />
+        </svg>
+        Pomora
+      </a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="carte.html">La carte</a>
+        <a href="maison.html">La trattoria</a>
+        <a href="venir.html">Infos pratiques</a>
+      </nav>
+      <div class="actions">
+        <a class="btn" href="reserver.html">
+          Réserver une table
+          <svg aria-hidden="true" class="arr" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+        <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+      </div>
+    </header>
+    <main>
+      <section class="split tratt">
+        <div class="copy">
+          <em>Du mardi au samedi</em>
+          <h1>À table !</h1>
+          <form data-message="Simulation terminée. Aucune table réservée.">
+            <label class="">
+              Jour
+              <input required type="date" />
+            </label>
+            <label class="">
+              Service
+              <select>
+                <option>12 h 00</option>
+                <option>13 h 00</option>
+                <option>19 h 00</option>
+                <option>20 h 30</option>
+                <option>21 h 30</option>
+              </select>
+            </label>
+            <label class="">
+              Couverts
+              <select>
+                <option>2 personnes</option>
+                <option>1 personne</option>
+                <option>3 personnes</option>
+                <option>4 personnes</option>
+                <option>5 personnes</option>
+                <option>6 personnes</option>
+              </select>
+            </label>
+            <label class="">
+              Prénom
+              <input required type="text" />
+            </label>
+            <small>Projet fictif · Utilisez des informations de test. Aucun envoi réel.</small>
+            <button class="btn">
+              Réserver
+              <svg aria-hidden="true" class="arr" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+            </button>
+            <output role="status"></output>
+          </form>
+        </div>
+        <img src="assets/hero.webp" alt="Rigatoni maison" />
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="index.html" aria-label="Pomora · Accueil">
+        <svg aria-hidden="true" class="tomato" viewBox="0 0 100 94">
+          <path d="M50 25C8 6 -4 73 32 85Q50 93 68 85C104 73 92 6 50 25Z" />
+          <g stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round">
+            <path d="M23 18Q38 12 51 24Q47 15 53 5M51 24Q60 13 74 14" />
+          </g>
+          <path fill="var(--bg)" d="M49 25 28 28 43 29 38 38 51 30 63 36 58 29 72 26Z" />
+          <g fill="var(--bg)">
+            <ellipse cx="39" cy="50" rx="3.1" ry="7" />
+            <ellipse cx="61" cy="50" rx="3.1" ry="7" />
+          </g>
+          <path
+            stroke="var(--bg)"
+            stroke-width="3"
+            fill="none"
+            stroke-linecap="round"
+            d="M33 62Q50 81 67 62M29 64l6-5M65 59l6 5"
+          />
+        </svg>
+        Pomora
+      </a>
+      <nav aria-label="Pied de page">
+        <a href="carte.html">La carte</a>
+        <a href="maison.html">La trattoria</a>
+        <a href="venir.html">Infos pratiques</a>
+        <a href="reserver.html" aria-current="page">Réserver</a>
+      </nav>
+      <small>Marseille · Concept fictif par Webase</small>
+    </footer>
+  </body>
+</html>

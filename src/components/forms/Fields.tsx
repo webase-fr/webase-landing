@@ -1,6 +1,7 @@
 "use client";
 import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
+import { site } from "@/content/site";
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import type { ActionState } from "@/lib/lead-schema";
@@ -190,7 +191,10 @@ export function Privacy({
       <p className="form-privacy">
         Vos informations servent à répondre à votre demande et préparer un éventuel devis. Aucune
         inscription à une newsletter.{" "}
-        <Link href="/confidentialite">Utilisation de vos données et droits</Link>.
+        <Link href="/confidentialite" target="_blank" rel="noopener noreferrer">
+          Utilisation de vos données et droits
+        </Link>
+        .
       </p>
     </>
   );
@@ -216,12 +220,33 @@ export function Honeypot({
     </div>
   );
 }
-export function FormFeedback({ state }: { state: ActionState }) {
-  return state.status === "error" ? (
-    <div className="form-feedback" role="alert">
+export function FormFeedback({ state, body }: { state: ActionState; body: string }) {
+  if (state.status === "local")
+    return (
+      <div className="form-feedback" role="status">
+        {state.message} {state.reference}
+      </div>
+    );
+  if (state.status !== "error" && state.status !== "draft") return null;
+  const draft =
+    "mailto:" +
+    site.email +
+    "?subject=Projet%20Webase&body=" +
+    encodeURIComponent(body.toWellFormed());
+  return (
+    <div
+      className={state.status === "draft" ? "form-feedback draft" : "form-feedback"}
+      role="alert"
+    >
       {state.message}
+      <p>Destinataire — {site.email}</p>
+      {draft.length < 1900 && <a href={draft}>Ouvrir ma messagerie</a>}
+      <details open={draft.length >= 1900}>
+        <summary>Texte à copier</summary>
+        <pre>{body}</pre>
+      </details>
     </div>
-  ) : null;
+  );
 }
 export function FormSuccess({ state, children }: { state: ActionState; children?: ReactNode }) {
   return (

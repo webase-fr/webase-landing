@@ -4,16 +4,24 @@ import { z } from "zod";
 
 if (existsSync(".env.local")) loadEnvFile(".env.local");
 const missing = [];
+const transport = process.env.MAIL_TRANSPORT || "resend";
+if (!["resend", "smtp"].includes(transport)) missing.push("MAIL_TRANSPORT (resend ou smtp)");
+if (
+  transport === "smtp" &&
+  (![465, 587].includes(Number(process.env.SMTP_PORT || 587)) ||
+    process.env.SMTP_HOST === "127.0.0.1")
+)
+  missing.push("SMTP (hôte de production et port 465 ou 587 attendus)");
 for (const key of [
   "SITE_URL",
-  "RESEND_API_KEY",
+  ...(transport === "smtp" ? ["SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"] : ["RESEND_API_KEY"]),
   "MAIL_FROM",
   "MAIL_TO",
   "UPSTASH_REDIS_REST_URL",
   "UPSTASH_REDIS_REST_TOKEN",
-  "HOSTING_NAME",
-  "HOSTING_ADDRESS",
-  "HOSTING_CONTACT",
+  ...(process.env.VERCEL === "1" || process.env.VERCEL_ENV === "production"
+    ? []
+    : ["HOSTING_NAME", "HOSTING_ADDRESS", "HOSTING_CONTACT"]),
 ]) {
   if (!process.env[key]?.trim()) missing.push(key);
 }
@@ -43,6 +51,6 @@ if (missing.length) {
   process.exitCode = 1;
 } else {
   console.log(
-    "Configuration présente et format valide. Vérifiez le domaine Resend et effectuez un envoi réel depuis chaque formulaire avant publication.",
+    "Configuration présente et format valide. Vérifiez le domaine expéditeur et effectuez un envoi réel depuis chaque formulaire avant publication.",
   );
 }

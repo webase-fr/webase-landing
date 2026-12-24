@@ -76,8 +76,7 @@ describe("Publication de projets", () => {
     title: "Atelier",
     description: "Un site vitrine",
     category: "Site vitrine",
-    image: "/projects/atelier.webp",
-    imageAlt: "Page d’accueil de l’atelier",
+    screens: [{ image: "/projects/atelier.webp", alt: "Page de l’atelier" }],
     url: "https://example.test",
     year: 2026,
   };
@@ -85,9 +84,15 @@ describe("Publication de projets", () => {
     expect(projectSchema.safeParse(project).success).toBe(true));
   it("refuse les chemins sortants, les URL dangereuses et les alt vides", () => {
     expect(
-      projectSchema.safeParse({ ...project, image: "/projects/../../secret.png" }).success,
+      projectSchema.safeParse({
+        ...project,
+        screens: [{ image: "/projects/../../secret.webp", alt: "image" }],
+      }).success,
     ).toBe(false);
     expect(projectSchema.safeParse({ ...project, url: "javascript:alert(1)" }).success).toBe(false);
-    expect(projectSchema.safeParse({ ...project, imageAlt: "" }).success).toBe(false);
+    expect(
+      projectSchema.safeParse({ ...project, screens: [{ ...project.screens[0], alt: "" }] })
+        .success,
+    ).toBe(false);
   });
 });

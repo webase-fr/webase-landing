@@ -8,15 +8,12 @@ export function MethodSection() {
     <Section id="methode" className="method-section">
       <Container>
         <SectionHeading
-          eyebrow="Une méthode, pas de mystère"
+          eyebrow="La méthode"
           title={
             <>
-              Vous savez toujours
-              <br />
-              où on en est.
+              Du devis à la <em>mise en ligne.</em>
             </>
           }
-          description="Des étapes simples, des points réguliers et un seul interlocuteur, du premier échange à la mise en ligne."
         />
         <div className="method-grid">
           {process.map((step, index) => (

@@ -71,7 +71,7 @@ export function websiteNode(): Node {
     alternateName: ["WeBase", "We base", "webase.fr"],
     url: absoluteUrl("/"),
     inLanguage: "fr-FR",
-    publisher: { "@id": ids.business },
+    publisher: publisher(),
   };
 }
 export function founderNode(): Node {
@@ -90,6 +90,10 @@ export function founderNode(): Node {
 function serviceId(service: Pick<Service, "slug">) {
   return absoluteUrl(`${servicePath(service.slug)}#service`);
 }
+function publisher() {
+  return { "@type": "Organization", "@id": ids.business, name: site.name, url: absoluteUrl("/") };
+}
+
 export function serviceNode(service: Service): Node {
   return {
     "@type": "Service",
@@ -98,7 +102,7 @@ export function serviceNode(service: Service): Node {
     serviceType: service.shortName,
     description: service.metaDescription,
     url: absoluteUrl(servicePath(service.slug)),
-    provider: { "@id": ids.business },
+    provider: publisher(),
     areaServed,
     ...(service.pricing.from
       ? {
@@ -125,7 +129,7 @@ export function offerCatalogNode(): Node {
     itemListElement: offers.map((offer) => ({
       "@type": "Offer",
       name: offer.name,
-      offeredBy: { "@id": ids.business },
+      offeredBy: publisher(),
       description: offer.description,
       url: absoluteUrl(`/offres#${offer.id}`),
       priceSpecification: {
@@ -159,18 +163,21 @@ export function articleNode(post: {
 }): Node {
   return {
     "@type": "BlogPosting",
+    "@id": absoluteUrl(`/blog/${post.slug}#article`),
     headline: post.title,
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     url: absoluteUrl(`/blog/${post.slug}`),
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
     inLanguage: "fr-FR",
     author:
-      post.author === site.owner
-        ? { "@id": ids.founder, name: site.owner, url: absoluteUrl("/studio") }
-        : { "@type": "Person", name: post.author },
-    publisher: { "@id": ids.business },
+      post.author === site.name
+        ? publisher()
+        : post.author === site.owner
+          ? { "@type": "Person", "@id": ids.founder, name: site.owner, url: absoluteUrl("/studio") }
+          : { "@type": "Person", name: post.author },
+    publisher: publisher(),
   };
 }

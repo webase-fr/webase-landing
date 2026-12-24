@@ -16,7 +16,7 @@
   display: none;
 }
 .offer-finder > summary > svg:first-child {
-  color: var(--blue);
+  color: var(--accent);
 }
 .offer-finder > summary strong {
   display: block;
@@ -52,7 +52,7 @@
   min-width: 0;
 }
 .finder-questions legend {
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 20px;
 }
@@ -60,7 +60,7 @@
   margin-top: 10px;
 }
 .finder-hint {
-  font-size: 0.77rem;
+  font-size: 0.87rem;
   color: var(--muted);
   margin-top: 18px;
 }
@@ -81,14 +81,14 @@
 .finder-result .eyebrow {
   margin-bottom: 12px;
 }
-.finder-result h3 {
+.finder-result h2 {
   font-size: 1.65rem;
 }
 .finder-result p:not(.eyebrow) {
   font-size: 0.83rem;
   color: var(--muted);
 }
-.finder-result h3 + p {
+.finder-result h2 + p {
   margin-top: 14px;
 }
 .finder-price {
@@ -99,12 +99,12 @@
 }
 .finder-price span {
   color: var(--muted);
-  font-size: 0.77rem;
+  font-size: 0.87rem;
   font-weight: 400;
 }
 .finder-result .finder-disclaimer {
   flex-basis: 100%;
-  font-size: 0.69rem;
+  font-size: 0.8rem;
   border-top: 1px solid var(--line);
   padding-top: 18px;
 }
